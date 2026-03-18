@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+/* ================================
+   VARIABLES LA TERRASSE
+================================ */
+:root {
+  --vert-foret: #2A5C45;
+  --vert-fonce: #1E4433;
+  --vert-clair: #EFF5F2;
+  --or: #2A5C45;
+  --or-fonce: #1E4433;
+  --or-clair: #EFF5F2;
+  --noir: #0F0F0F;
+  --blanc: #FFFFFF;
+  --blanc-casse: #F8F5F0;
+  --gris-fonce: #1A1A1A;
+  --gris: #6B6B6B;
+  --gris-clair: #E5E5E5;
+
+  --font-title: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ================================
+   RESET & BASE
+================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--gris-fonce);
+  background: var(--blanc);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ================================
+   TYPOGRAPHIE
+================================ */
+.font-title {
+  font-family: var(--font-title);
+}
+
+/* ================================
+   BOUTONS
+================================ */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--or);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  text-decoration: none;
+  border: 1px solid var(--or);
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+.btn-gold:hover {
+  background: var(--or);
+  color: var(--noir);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(212,175,55,0.25);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.35);
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+.btn-outline:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.7);
+  transform: translateY(-2px);
+}
+
+/* ================================
+   DIVIDER OR
+================================ */
+.divider-gold {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--or);
+}
+.divider-gold::before,
+.divider-gold::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--or);
+}
+
+/* ================================
+   LABEL SECTION
+================================ */
+.section-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--or);
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
+@keyframes kenBurns {
+  0% { transform: scale(1) translateX(0); }
+  100% { transform: scale(1.08) translateX(-1%); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0) translateX(-50%); }
+  50% { transform: translateY(6px) translateX(-50%); }
+}
+
+/* ================================
+   UTILITAIRES
+================================ */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+}
+
+.section-pad {
+  padding: 100px 0;
+}
+
+@media (max-width: 768px) {
+  .section-pad { padding: 70px 0; }
+}
